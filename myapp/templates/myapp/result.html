@@ -1,0 +1,90 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Link Collector</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <h1>Link Collector</h1>
+            <p>Collect and manage links from websites.</p>
+        </div>
+    </div>
+
+    <form method="POST" action="/">
+        {% csrf_token %}
+
+        <div class="row mb-4">
+
+            <div class="col-md-6">
+                <input
+                    class="form-control"
+                    type="text"
+                    name="site"
+                    id="site"
+                    placeholder="Enter website address"
+                    required
+                >
+            </div>
+
+            <div class="col-md-2">
+                <button class="btn btn-primary" type="submit">
+                    Scrape
+                </button>
+            </div>
+
+            <div class="col-md-2">
+                <a class="btn btn-warning" href="/delete">
+                    Delete All
+                </a>
+            </div>
+
+        </div>
+    </form>
+
+    <table class="table table-striped table-bordered table-hover">
+
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Link</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for link in data %}
+            <tr>
+                <th>{{ link.id }}</th>
+                <td>{{ link.name }}</td>
+                <td>
+                    <a href="{{ link.address }}" target="_blank">
+                        {{ link.address }}
+                    </a>
+                </td>
+            </tr>
+
+            {% empty %}
+            <tr>
+                <td colspan="3" class="text-center">
+                    No links found.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+</div>
+
+</body>
+</html>
